@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Kuroko Anime TV</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+  z-index:10;
+}
+
+.logo{
+  color:#00aaff;
+  font-size:26px;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:60px;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:
+    linear-gradient(to right, #000 30%, transparent),
+    url("https://picsum.photos/1920/1080") center/cover;
+  z-index:-1;
+}
+
+.hero-box{
+  max-width:500px;
+}
+
+.hero h1{
+  font-size:60px;
+  margin:0;
+}
+
+.hero p{
+  color:#ccc;
+  margin:15px 0;
+}
+
+.play-btn{
+  background:#00aaff;
+  padding:12px 25px;
+  border:none;
+  border-radius:5px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* SECTION */
+.section{
+  padding:40px;
+}
+
+.section h2{
+  margin-bottom:20px;
+}
+
+/* CARDS */
+.episodes{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+}
+
+.card{
+  min-width:200px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+
+.card:hover{
+  transform:scale(1.1);
+}
+
+/* PLAYER */
+.player{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+iframe{
+  width:80%;
+  height:450px;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:40px;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Kuroko Anime TV</div>
+  <div>Баскетбол Куроко</div>
+</header>
+
+<div class="hero">
+  <div class="hero-box">
+    <h1>Баскетбол Куроко</h1>
+    <p>Смотри лучшие серии прямо сейчас</p>
+    <button class="play-btn" onclick="playEpisode(0)">▶ Смотреть</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Серии</h2>
+  <div class="episodes" id="episodes"></div>
+</div>
+
+<!-- PLAYER -->
+<div class="player" id="player">
+  <div class="close" onclick="closePlayer()">✖</div>
+  <iframe id="frame"></iframe>
+</div>
+
+<script>
+const episodes = [
+"https://kodikplayer.com/seria/323364/bba823b47214f758365e3ab7c2582579/720p",
+"https://kodikplayer.com/seria/323365/eea446f2470785e721d55f4aea4703d8/720p",
+"https://kodikplayer.com/seria/323366/fa2224fd97ac47e437f6d1bcfaa7b6ef/720p"
+];
+
+const box = document.getElementById("episodes");
+
+/* создаём карточки */
+episodes.forEach((link,i)=>{
+  box.innerHTML += `
+    <div class="card" onclick="playEpisode(${i})">
+      <img src="https://picsum.photos/300/400?random=${i}">
+    </div>
+  `;
+});
+
+function playEpisode(i){
+  document.getElementById("frame").src = episodes[i];
+  document.getElementById("player").style.display="flex";
+}
+
+function closePlayer(){
+  document.getElementById("player").style.display="none";
+}
+</script>
+
+</body>
+</html>
